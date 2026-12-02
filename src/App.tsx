@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { questions } from "./questions";
+import Results from "./Results";
 import "./App.css";
 
 function App() {
@@ -37,22 +38,17 @@ function App() {
   }
   if (showResults) {
     return (
-      <div>
-        <h1>Niðurstöður</h1>
-        <p>Rétt svör: {score}</p>
-        <p>Röng svör: {questions.length - score}</p>
-        <button
-          onClick={() => {
-            setQuestionIndex(0);
-            setSelectedAnswer(null);
-            setScore(0);
-            setShowResults(false);
-            setStarted(false);
-          }}
-        >
-          Reyna aftur
-        </button>
-      </div>
+      <Results
+        score={score}
+        total={questions.length}
+        onRestart={() => {
+          setQuestionIndex(0);
+          setSelectedAnswer(null);
+          setScore(0);
+          setShowResults(false);
+          setStarted(false);
+        }}
+      />
     );
   }
 
