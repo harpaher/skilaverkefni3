@@ -40,7 +40,7 @@ function App() {
 
   return (
     <main>
-      <h1>🏐 Blak Quiz</h1>
+      <h1>🏐 Blak Quiz 🏐</h1>
       <p>
         Spurning {questionIndex + 1} af {questions.length}
       </p>
