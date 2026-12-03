@@ -1,7 +1,55 @@
-.correct {
-  background-color: lightgreen;
+main {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 25px;
+  background-color: white;
+  border-radius: 12px;
+  text-align: center;
 }
 
-.incorrect {
+h1 {
+  color: #a64b35;
+}
+
+button {
+  font: inherit;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #a64b35;
+  color: white;
+  margin: 6px;
+}
+
+button:hover:not(:disabled) {
+  background-color: #803725;
+}
+
+button:disabled {
+  background-color: #d5d5d5;
+  color: #666;
+}
+
+button.correct {
+  background-color: lightgreen;
+  color: #333333;
+}
+
+button.incorrect {
   background-color: lightcoral;
+  color: #333333;
+}
+
+.question button {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 10px auto;
+}
+
+@media (max-width: 500px) {
+  main {
+    margin: 15px;
+    padding: 15px;
+  }
 }

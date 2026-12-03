@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { questions } from "./questions";
 import Results from "./Results";
+import Question from "./Question";
 import "./App.css";
 
 function App() {
@@ -12,28 +13,13 @@ function App() {
 
   const currentQuestion = questions[questionIndex];
 
-  function getAnswerClass(index: number) {
-    if (selectedAnswer === null) {
-      return "";
-    }
-
-    if (index === currentQuestion.correctIndex) {
-      return "correct";
-    }
-
-    if (index === selectedAnswer) {
-      return "incorrect";
-    }
-
-    return "";
-  }
   if (!started) {
     return (
-      <div>
+      <main>
         <h1>Blak Quiz</h1>
         <p>Prófaðu þekkingu þína á blaki!</p>
         <button onClick={() => setStarted(true)}>Byrja quiz</button>
-      </div>
+      </main>
     );
   }
   if (showResults) {
@@ -53,30 +39,24 @@ function App() {
   }
 
   return (
-    <div>
-      <h1>Quiz App</h1>
+    <main>
+      <h1>Blak Quiz</h1>
       <p>
         Spurning {questionIndex + 1} af {questions.length}
       </p>
-      <h2>{currentQuestion.question}</h2>
+      <Question
+        question={currentQuestion.question}
+        options={currentQuestion.options}
+        correctIndex={currentQuestion.correctIndex}
+        selectedAnswer={selectedAnswer}
+        onAnswer={(index) => {
+          setSelectedAnswer(index);
 
-      {currentQuestion.options.map((option, index) => (
-        <button
-          key={index}
-          onClick={() => {
-            setSelectedAnswer(index);
-
-            if (index === currentQuestion.correctIndex) {
-              setScore(score + 1);
-            }
-          }}
-          disabled={selectedAnswer !== null}
-          className={getAnswerClass(index)}
-        >
-          {option}
-        </button>
-      ))}
-
+          if (index === currentQuestion.correctIndex) {
+            setScore(score + 1);
+          }
+        }}
+      />
       <button
         disabled={selectedAnswer === null}
         onClick={() => {
@@ -90,7 +70,7 @@ function App() {
       >
         Næsta spurning
       </button>
-    </div>
+    </main>
   );
 }
 

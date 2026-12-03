@@ -7,7 +7,7 @@ export const questions = [
   },
   {
     id: 2,
-    question: "Hvað þarf lið að vinna margar hrinur til að vinna leik?",
+    question: "Hversu margar hrinur þarf lið að vinna til að vinna leik?",
     options: ["2", "3", "4", "5"],
     correctIndex: 1,
   },
@@ -19,7 +19,7 @@ export const questions = [
   },
   {
     id: 4,
-    question: "Hvað má lið snerta boltann oft áður en hann fer yfir netið?",
+    question: "Hversu oft má lið snerta boltann áður en hann fer yfir netið, að hávörn undanskilinni?",
     options: ["2", "3", "4", "5"],
     correctIndex: 1,
   },

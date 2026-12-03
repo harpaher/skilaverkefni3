@@ -1,14 +1,30 @@
 type QuestionProps = {
   question: string;
   options: string[];
+  correctIndex: number;
   selectedAnswer: number | null;
   onAnswer: (index: number) => void;
-  getAnswerClass: (index: number) => string;
 };
 
-function Question({ question, options, selectedAnswer, onAnswer, getAnswerClass }: QuestionProps) {
+function Question({ question, options, correctIndex, selectedAnswer, onAnswer }: QuestionProps) {
+  function getAnswerClass(index: number) {
+    if (selectedAnswer === null) {
+      return "";
+    }
+
+    if (index === correctIndex) {
+      return "correct";
+    }
+
+    if (index === selectedAnswer) {
+      return "incorrect";
+    }
+
+    return "";
+  }
+
   return (
-    <div>
+    <div className="question">
       <h2>{question}</h2>
 
       {options.map((option, index) => (
