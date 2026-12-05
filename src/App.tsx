@@ -22,6 +22,7 @@ function App() {
       </main>
     );
   }
+
   if (showResults) {
     return (
       <Results
@@ -45,19 +46,24 @@ function App() {
         Spurning {questionIndex + 1} af {questions.length}
       </p>
       <Question
+        key={questionIndex}
         question={currentQuestion.question}
         options={currentQuestion.options}
         correctIndex={currentQuestion.correctIndex}
         selectedAnswer={selectedAnswer}
         onAnswer={(index) => {
-          setSelectedAnswer(index);
+          if (selectedAnswer === null) {
+            setSelectedAnswer(index);
 
-          if (index === currentQuestion.correctIndex) {
-            setScore(score + 1);
+            if (index === currentQuestion.correctIndex) {
+              setScore(score + 1);
+            }
           }
         }}
       />
       <button
+        key={selectedAnswer === null ? "disabled" : "enabled"}
+        autoFocus={selectedAnswer !== null}
         disabled={selectedAnswer === null}
         onClick={() => {
           if (questionIndex === questions.length - 1) {

@@ -38,7 +38,13 @@ function Question({ question, options, correctIndex, selectedAnswer, onAnswer }:
       <h2>{question}</h2>
 
       {options.map((option, index) => (
-        <button key={index} onClick={() => onAnswer(index)} disabled={selectedAnswer !== null} className={getAnswerClass(index)}>
+        <button
+          key={index}
+          autoFocus={index === 0 && selectedAnswer === null}
+          onClick={() => onAnswer(index)}
+          disabled={selectedAnswer !== null}
+          className={getAnswerClass(index)}
+        >
           {option}
         </button>
       ))}
