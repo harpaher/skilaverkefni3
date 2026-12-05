@@ -23,6 +23,16 @@ function Question({ question, options, correctIndex, selectedAnswer, onAnswer }:
     return "";
   }
 
+  let feedback = "";
+
+  if (selectedAnswer !== null) {
+    if (selectedAnswer === correctIndex) {
+      feedback = "Rétt svar!";
+    } else {
+      feedback = "Rangt svar. Rétta svarið er " + options[correctIndex] + ".";
+    }
+  }
+
   return (
     <div className="question">
       <h2>{question}</h2>
@@ -32,6 +42,7 @@ function Question({ question, options, correctIndex, selectedAnswer, onAnswer }:
           {option}
         </button>
       ))}
+      <p role="status">{feedback}</p>
     </div>
   );
 }

@@ -1,6 +1,19 @@
+:root {
+  --text: #333333;
+  --background: #f5f0ea;
+  --surface: #ffffff;
+  --primary: #a64b35;
+  --primary-dark: #803725;
+  --focus: #2b6cdf;
+  --disabled: #d5d5d5;
+  --text-muted: #666666;
+  --correct: lightgreen;
+  --incorrect: lightcoral;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background-color: #f5f0ea;
-  color: #333333;
+  background-color: var(--background);
+  color: var(--text);
 }

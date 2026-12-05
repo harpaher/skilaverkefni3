@@ -2,42 +2,58 @@ main {
   max-width: 600px;
   margin: 40px auto;
   padding: 25px;
-  background-color: white;
+  background-color: var(--surface);
   border-radius: 12px;
   text-align: center;
 }
 
 h1 {
-  color: #a64b35;
+  color: var(--primary);
 }
 
 button {
   font: inherit;
+  min-height: 44px;
   padding: 12px 20px;
   border: none;
   border-radius: 8px;
-  background-color: #a64b35;
-  color: white;
+  background-color: var(--primary);
+  color: var(--surface);
   margin: 6px;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    transform 100ms ease;
 }
 
 button:hover:not(:disabled) {
-  background-color: #803725;
+  background-color: var(--primary-dark);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
 button:disabled {
-  background-color: #d5d5d5;
-  color: #666;
+  background-color: var(--disabled);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  transform: none;
 }
 
 button.correct {
-  background-color: lightgreen;
-  color: #333333;
+  background-color: var(--correct);
+  color: var(--text);
 }
 
 button.incorrect {
-  background-color: lightcoral;
-  color: #333333;
+  background-color: var(--incorrect);
+  color: var(--text);
 }
 
 .question button {
